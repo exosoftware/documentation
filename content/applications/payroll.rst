@@ -16,6 +16,7 @@ Explore mais sobre o nosso add-on de Salários
 
     payroll/recibos_derclaracoes
     payroll/abonos_descontos
+    payroll/quota_sindical
     payroll/despesas_folha_salarios
     payroll/dmr_dri
     payroll/seguranca_social_scc
