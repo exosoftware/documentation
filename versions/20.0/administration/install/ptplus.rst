@@ -74,17 +74,17 @@ Para clonar um repositório, escolha entre o método HTTPS ou SSH. Dada a sua na
 
             .. code-block:: doscon
 
-               .. TODO : Inserir informação visto que passou a ser suportado
-
-               Indisponível
+               C:\> git clone https://github.com/exosoftware/pt-plus.git
+               C:\> git clone https://github.com/exosoftware/pt-payment.git
+               C:\> git clone https://github.com/exosoftware/pt-payroll.git
 
          .. tab:: Clonar com SSH
 
             .. code-block:: doscon
 
-               .. TODO : Inserir informação visto que passou a ser suportado
-
-               Indisponível
+               C:\> git clone git@github.com:exosoftware/pt-plus.git
+               C:\> git clone git@github.com:exosoftware/pt-payment.git
+               C:\> git clone git@github.com:exosoftware/pt-payroll.git
 
    .. group-tab:: Mac OS
 
@@ -115,7 +115,7 @@ Escolher o *branch*
     Deve escolher o *branch* relativo à sua versão do Odoo
 
     .. example::
-        17.0
+        20.0
 
 
 .. _ptplus_dependencies:
@@ -157,7 +157,7 @@ dependências necessárias para cada módulo:
      - ptplus_stock
      -
      -
-     - `stock_picking_invoice_link <https://github.com/OCA/stock-logistics-workflow/tree/17.0/stock_picking_invoice_link>`_
+     - `stock_picking_invoice_link <https://github.com/OCA/stock-logistics-workflow/tree/20.0/stock_picking_invoice_link>`_
    * -
      - pt-plus
      - Faturação
@@ -185,9 +185,9 @@ dependências necessárias para cada módulo:
      - ptplus_accounting_asset_management
      -
      -
-     - | `account_asset_management <https://github.com/OCA/account-financial-tools/tree/17.0/account_asset_management>`_
-       | `report_xlsx_helper <https://github.com/OCA/reporting-engine/tree/17.0/report_xlsx_helper>`_
-       | `report_xlsx <https://github.com/OCA/reporting-engine/tree/17.0/report_xlsx>`_
+     - | `account_asset_management <https://github.com/OCA/account-financial-tools/pull/2408>`_ (migração para 20.0 em curso)
+       | `report_xlsx_helper <https://github.com/OCA/reporting-engine/tree/20.0/report_xlsx_helper>`_
+       | `report_xlsx <https://github.com/OCA/reporting-engine/tree/20.0/report_xlsx>`_
 
    * -
      - pt-plus
