@@ -20,10 +20,13 @@ Quanto a pacotes de sistema operativo (S.O.), não é necessário nenhum especí
 Que versões de Python são suportadas?
 =====================================
 
-Por regra, as apps Exo suportam as versões Python cujo estado seja *security* ou *bugfix* (ver
-`página oficial <https://devguide.python.org/versions/#versions>`_).
+As apps Exo suportam as versões Python que o Odoo suporta.
 
-**Atualmente**, isso corresponde às versões **3.8**, **3.9**, **3.10**, **3.11** e **3.12**.
+**Atualmente**, para o Odoo 20.0, isso corresponde às versões **3.12**, **3.13** e **3.14**.
+
+.. important::
+   Para Python 3.13 e 3.14, instale a versão mais recente do ``runpack``. As versões anteriores
+   do ``runpack`` só incluem o *runtime* até Python 3.12.
 
 Que tipos de instalações são suportadas?
 ========================================
