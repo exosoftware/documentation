@@ -29,6 +29,12 @@ A seguinte matriz mostra o estado do suporte de cada versão das apps Exo:
      - On-Premise
      - Release date
      - End of support
+   * - Odoo 20.0
+     - |green|
+     - |green|
+     - |green|
+     - Dezembro 2026
+     - Dezembro 2031 (planeado)
    * - Odoo 19.0
      - |green|
      - |green|
