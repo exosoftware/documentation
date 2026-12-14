@@ -297,20 +297,22 @@ Cada recibo tem dois períodos:
   :doc:`dmr_dri`).
 
 .. note::
-    Sem dia de fecho na empresa, nada muda: o recibo conta a assiduidade do seu período. Os
-    processamentos que abrangem dois meses, por exemplo de 21 a 20, continuam a funcionar como
-    antes.
+    Por defeito, o dia de fecho é **Final do mês**: o recibo conta a assiduidade do mês completo.
+    Os processamentos antigos que abrangem dois meses, por exemplo de 21 a 20, continuam a mostrar
+    as suas datas.
 
 Configurar o dia de fecho
 -------------------------
 Vá ao menu :menuselection:`Configuração --> Definições`. Na secção **Localização de Portugal**,
-escreva o dia em **Dia de Fecho da Assiduidade**, por exemplo ``20``, e carregue em **Guardar**.
+escolha o dia na lista **Dia de Fecho da Assiduidade**, por exemplo **20**, e carregue em
+**Guardar**.
 
 .. image:: processamento_recibos/v20_recibos_dia_fecho_definicoes.png
    :align: center
 
-Num mês com menos dias do que o dia de fecho, a assiduidade fecha no último dia desse mês. Para
-voltar a contar a assiduidade do mês completo, deixe o campo vazio.
+A lista tem os dias de 1 a 30 e **Final do mês**. Num mês com menos dias do que o dia de fecho, a
+assiduidade fecha no último dia desse mês. Para voltar a contar a assiduidade do mês completo,
+escolha **Final do mês**.
 
 .. important::
     No primeiro mês com dia de fecho, o período de contagem começa no dia seguinte ao fim do recibo
