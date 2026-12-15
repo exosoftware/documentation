@@ -30,6 +30,13 @@ datas à sua escolha) e, se quiser contar com os lançamentos que ainda não for
   contas de gastos e de rendimentos mostram os saldos do exercício antes de passarem para resultados
 - **Detalhar por Parceiro**: abre por parceiro as contas de clientes e de fornecedores
 - **Detalhar por Produto**: abre por produto as contas com movimentos de produtos
+- **Ocultar Saldos Nulos**: deixa de fora as contas, os parceiros e os produtos com saldo final igual a zero.
+  Uma conta com saldo final zero continua a aparecer quando os parceiros ou os produtos dessa conta têm
+  saldos que se anulam entre si
+
+Para ver só uma parte do plano de contas, escreva em **Contas** o código da primeira e da última conta, por
+exemplo de 21 a 22. Os códigos funcionam como prefixos: até 22 inclui todas as contas que começam por 22, como
+a 221 ou a 2211. Pode preencher só um dos códigos: o balancete começa ou acaba nessa conta
 
 .. image:: accounting_statements/v18_trial_balance_form.png
    :align: center
@@ -52,9 +59,14 @@ valor da conta. Os movimentos sem parceiro ou sem produto ficam no fim do detalh
 A lista termina com uma linha de **Total**, em que o total dos débitos é igual ao total dos créditos. O botão
 **Ver** de cada linha abre os movimentos que compõem o respetivo saldo final
 
+Os subtotais dos grupos e o total contam também as contas que a opção **Ocultar Saldos Nulos** esconde. Com
+um intervalo de contas, o total soma só as contas do intervalo. Por isso, o total dos débitos pode ser
+diferente do total dos créditos
+
 Os botões **Exportar PDF** e **Exportar XLSX** geram o balancete em PDF e em Excel, com as mesmas colunas e
 linhas. Os dois ficheiros indicam a data e a hora em que o balancete foi emitido: no PDF, no cabeçalho de
-cada página, ao lado do nome da empresa e da numeração das páginas; no Excel, na linha por baixo do período
+cada página, ao lado do nome da empresa e da numeração das páginas; no Excel, na linha por baixo do período.
+Quando escolhe um intervalo de contas, os dois ficheiros mostram também esse intervalo por baixo do período
 
 .. note::
     Numa empresa com sucursais, o balancete junta sempre os lançamentos da empresa principal e de todas as
