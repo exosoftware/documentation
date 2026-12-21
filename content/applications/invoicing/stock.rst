@@ -324,6 +324,60 @@ Ao validar o documento as guias vão ser comunicadas e passar a estar disponíve
 .. seealso::
     :ref:`O que é uma guia e como imprimir o documento <fiscal_documents_transportationDocs>`
 
+.. _stock_integrationSlip:
+
+Guias emitidas noutro sistema
+-----------------------------
+Pode registar no Odoo uma guia que já emitiu noutro sistema, por exemplo no Portal das Finanças. Os artigos saem do
+stock e o Odoo não emite uma segunda guia.
+
+Antes de começar, confirme que:
+
+- o utilizador tem o grupo técnico **Mostrar Método de Origem em documentos fiscais**
+- existe uma série documental de integração para o tipo de guia, com a operação no **Filtro de Operações**
+
+.. seealso::
+    :ref:`Como criar uma série de integração <invoicing_series_registration_integration>`
+
+Crie a transferência da forma habitual. Em seguida:
+
+#. No campo **Método de Origem**, escolha **Integração**. A **Série Documental** muda para a série de integração.
+
+   .. image:: stock/v19_slips_integration01.png
+       :align: center
+
+#. No separador **Info de Integração**, preencha os dados da guia original:
+
+   - **Nº do Doc. Integrado**, o número da guia original
+   - **Data/Hora da Validação do Documento**, a data e a hora em que emitiu a guia original
+
+   Se emitiu a guia original num software certificado, preencha também:
+
+   - **Assinatura digital**, o *hash* da guia original
+   - **Versão da chave privada**, no formato *aaaa.b*
+
+   .. image:: stock/v19_slips_integration02.png
+       :align: center
+
+#. No separador **Doc. de Transporte**, preencha a **Data de Emissão** da guia original. Se necessário, preencha
+   também a **Data/Hora de Carga**, o **Código da Guia** e a **Matrícula** da guia original.
+
+   .. image:: stock/v19_slips_integration03.png
+       :align: center
+
+#. Valide a transferência.
+
+Quando valida a transferência:
+
+- o Odoo não comunica a guia à AT, porque o sistema que a emitiu já o fez
+- a guia não aparece no filtro **Por reportar à AT**
+- a **Data/Hora de Carga** que preencheu não muda
+- no SAF-T e na fatura impressa, a guia aparece com o número da guia original, por exemplo *GR A/123*
+
+.. important::
+    O Odoo não valida a transferência se faltar o **Nº do Doc. Integrado**, a **Data de Emissão** ou a
+    **Data/Hora da Validação do Documento**. Preencha estes campos e valide de novo.
+
 .. _stock_returnSlip:
 
 Guias de Devolução
