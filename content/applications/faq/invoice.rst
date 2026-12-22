@@ -41,6 +41,9 @@ e ativar a opção **"Usar faturas como guias de remessa"**
 
 Poderá assim, em cada fatura, controlar os Locais e Horas de Carga e Descarga conforme a imagem seguinte. Poderá saber mais sobre o comportamento de cada um dos campos colocando o cursor do rato por cima destes.
 
+Se o **Local de Descarga** ficar vazio, ao confirmar a fatura é preenchido com o **Endereço de Entrega** da fatura,
+que passa a constar no PDF e no SAF-T como local de descarga. Um **Local de Descarga** preenchido por si mantém-se.
+
 .. image:: invoice/v17_invoiceTransportDoc2.png
    :align: center
 
