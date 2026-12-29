@@ -170,6 +170,48 @@ estado:
 - **Expirado**, quando a validade termina sem pagamento. O responsável da declaração recebe uma
   atividade a pedir um novo documento, que pode pedir em **Pedir Novo Documento**
 
+Quando um documento expira, o Odoo procura nos comprovativos um pagamento da obrigação do mês feito
+com outro documento. Se encontrar um só, regista-o e o mês fica pago.
+
+O mês só fica **Pago** quando os pagamentos chegam à obrigação apurada pela Segurança Social. Até lá,
+o estado é **Pago Parcialmente** e o campo **Valor em Falta** mostra o que falta pagar.
+
+.. image:: seguranca_social_scc/v19_scc_payment_partial.png
+   :align: center
+
+As referências de pagamento só aparecem no topo do separador quando o mês tem um único documento, ou
+um único por pagar. Com vários documentos, veja as referências de cada um no **Histórico**.
+
+Documentos de pagamento
+-----------------------
+Para ver os documentos de todos os meses, aceda a
+:menuselection:`Folha de Salários --> Relatórios --> Portugal --> Segurança Social SCC --> Documentos de Pagamento`.
+
+A lista também inclui os documentos em aberto que pediu fora do Odoo, por exemplo na Segurança Social
+Direta. O Odoo procura-os todos os dias. Para os trazer de imediato, carregue em **Atualizar**.
+
+.. image:: seguranca_social_scc/v19_scc_payment_documents.png
+   :align: center
+
+A Segurança Social não indica o mês que o documento paga. O Odoo liga o documento à declaração quando
+o valor é igual à obrigação de um único mês apurado e ainda sem documentos. Nos outros casos, o
+documento fica sem declaração. Use o filtro **Sem Declaração** para os encontrar.
+
+Distribuir um documento por vários meses
+----------------------------------------
+Um documento pode pagar vários meses. Para indicar a parte de cada um:
+
+#. Abra o documento.
+#. Em **Distribuição por Declaração**, carregue em **Adicionar uma linha**.
+#. Escolha a declaração. Só aparecem os meses já apurados pela Segurança Social.
+#. Confirme a parte que o Odoo sugere, ou altere a **Percentagem** ou o **Valor**.
+
+.. image:: seguranca_social_scc/v19_scc_payment_distribution.png
+   :align: center
+
+O Odoo sugere o valor que falta ao mês, até ao limite do que o documento ainda tem para distribuir. O
+resto aparece em **Valor por Distribuir**. Cada mês conta apenas a sua parte do pagamento.
+
 .. note::
     O pagamento não gera lançamentos contabilísticos: a reconciliação do extrato bancário continua
     a fazer-se como até aqui.
