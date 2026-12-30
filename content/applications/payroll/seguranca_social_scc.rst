@@ -55,10 +55,19 @@ divergências, estão por reenviar ou a confirmação foi recusada, aparecem a v
 
 Carregue em **Novo**, escolha o **Ano-Mês** e carregue em **Calcular**. O Odoo junta os valores
 dos recibos de vencimento desse mês, um registo por trabalhador e natureza de remuneração. As
-faltas reduzem os dias e a remuneração base do mês. Um trabalhador que esteve ausente o mês todo,
-por exemplo de baixa, é declarado sem dias e com valor zero: se não fosse declarado, a Segurança
-Social apurava o mês com a remuneração permanente que tem registada. O **Responsável** da
-declaração, por omissão quem a criou, é quem recebe os lembretes e avisos dessa declaração.
+faltas reduzem os dias e a remuneração base do mês. O **Responsável** da declaração, por omissão
+quem a criou, é quem recebe os lembretes e avisos dessa declaração.
+
+Um trabalhador que esteve ausente o mês todo, por exemplo de baixa, ou que não tem recibo no mês, é
+declarado sem dias e com valor zero em cada natureza das remunerações permanentes do contrato:
+
+- **P**: remuneração base;
+- **M**: isenção de horário, subsídio de turno e abono para falhas;
+- **B**: diuturnidades;
+- **F** e **N**: subsídios de férias e de Natal pagos em duodécimos.
+
+O mesmo acontece com uma remuneração permanente que o recibo do mês não paga. Se uma natureza não
+fosse declarada, a Segurança Social apurava-a com o valor que tem registado.
 
 O botão **Linhas da Declaração** abre os registos da declaração numa lista própria, onde os pode
 filtrar, agrupar e exportar.
