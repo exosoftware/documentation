@@ -220,7 +220,7 @@ clique nele para poder continuar a utilizar a sua série anterior.
 Pode utilizar o **Método** de sincronização Online, para que o software vá às informações no servidor da AT para
 e traga a informação necessária, em seguida carregue no botão **Comunicar**
 
-.. image:: series_registration/v17_keepSerie2.png
+.. image:: series_registration/v20_keepSerie2.png
    :align: center
 
 Pode utilizar o **Método** de sincronização Offline e inserir o **Identificador da Série**, para que o software crie a
