@@ -119,6 +119,64 @@ documento de origem.
 .. image:: odoo_process/v19_proforma_draft.png
    :align: center
 
+.. _odoo_process_proforma_confirm:
+
+Emitir e confirmar uma Fatura Pró-Forma
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Emita a fatura pró-forma com o botão **Emitir Doc.**, como faz com um orçamento. O documento passa para o
+estado **Orçamento Enviado** e recebe a numeração fiscal. Depois, pode imprimir a fatura pró-forma ou
+enviá-la ao cliente.
+
+.. image:: odoo_process/v19_proforma_issue_button.png
+   :align: center
+
+Depois da aprovação do cliente, carregue em **Confirmar** na fatura pró-forma. O Odoo faz estas operações:
+
+- Mantém a fatura pró-forma emitida, sem alterações.
+- Emite uma **Nota de Encomenda** com as quantidades da fatura pró-forma.
+
+A nota de encomenda é o documento que segue para entrega e faturação.
+
+.. note::
+    O cliente pode pagar online uma fatura pró-forma que ainda está em rascunho. Nesse caso, o Odoo emite
+    a fatura pró-forma, mantém-na emitida e emite a nota de encomenda.
+
+Na fatura pró-forma confirmada, o botão **Encomenda** abre a nota de encomenda emitida a partir dela.
+
+.. image:: odoo_process/v19_proforma_confirmed.png
+   :align: center
+
+Na nota de encomenda, o botão **Fatura Pró-forma** abre a fatura pró-forma de origem.
+
+.. image:: odoo_process/v19_proforma_order_from_proforma.png
+   :align: center
+
+Orçamento com Faturas Pró-Forma
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Um orçamento com faturas pró-forma é encomendado através delas. Cada fatura pró-forma confirmada emite uma
+nota de encomenda com as suas quantidades. Assim, pode encomendar um orçamento por partes, com várias
+faturas pró-forma parciais. As mercadorias nunca são encomendadas duas vezes.
+
+.. important::
+    Não pode confirmar um orçamento que tem faturas pró-forma. No portal, o cliente também não pode pagar
+    nem assinar este orçamento. Para confirmar o orçamento, cancele primeiro as faturas pró-forma.
+
+    .. image:: odoo_process/v19_proforma_quotation_confirm_error.png
+       :align: center
+
+Fatura Pró-Forma de uma Nota de Encomenda confirmada
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Pode criar uma fatura pró-forma a partir de uma nota de encomenda confirmada. Por exemplo, para acompanhar
+a entrega ou para pedir um empréstimo bancário. Esta fatura pró-forma só pode ser emitida.
+
+.. important::
+    A nota de encomenda é o documento que segue para entrega e faturação. Por isso, o Odoo recusa a
+    confirmação desta fatura pró-forma e mostra uma mensagem. No portal, o cliente não tem a opção de pagar
+    nem de assinar esta fatura pró-forma.
+
+    .. image:: odoo_process/v19_proforma_order_confirm_error.png
+       :align: center
+
 Subscrições
 ~~~~~~~~~~~
 No caso das **Subscrições**, terá também de selecionar o **Plano de Recorrência**
