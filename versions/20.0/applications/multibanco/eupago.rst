@@ -57,56 +57,71 @@ Configuração
 
 .. note::
     Depois de instalado e ativo o conector eupago, aceda à app **Faturação / Contabilidade** (dependendo respetivamente
-    se tem versão Community ou Enterprise do Odoo), vá ao menu de **Configuração** e no separador Pagamentos Online
-    selecione a opção **Provedores de Pagamento**.
+    se tem versão Community ou Enterprise do Odoo) e abra o menu :menuselection:`Configuração --> Pagamentos Online`
 
     .. image:: ../invoicing/fiscal_documents/v17_appInvoicingAccounting.png
         :align: center
 
-    .. image:: eupago/v17_paymentProviders01.png
+    .. image:: eupago/v20_payment_providers_menu.png
         :align: center
+
+    .. important::
+        Só um utilizador com a função **Administrador** pode ver e configurar os provedores de pagamento
 
     .. important::
         Não pode criar novos provedores de pagamentos, no entanto caso precise (por exemplo estando a operar em
         ambiente multi-empresa ou ter multiplos canais para a mesma empresa) pode duplicar um dos existentes e mudar o
         nome e/ou empresa associada
 
-    Vai poder ver 2 novos provedores de pagamento associados ao eupago, pode ativar apenas um deles, ou ambos
+    Vai poder ver 2 novos provedores de pagamento associados ao eupago, pode usar apenas um deles, ou ambos
 
-    .. image:: eupago/v17_paymentProviders02.png
+    .. image:: eupago/v20_eupago_providers.png
         :align: center
 
-    Independentemente do método vai poder escolher o **Estado**
+    Independentemente do método, três opções definem se o provedor está disponível:
 
-    - **Desativado**, não vai estar disponível para utilização
-    - **Ativado**, vai estar disponível para utilização
-    - **Modo de Teste**, vai apenas usar um backend de testes sem fazer envios para os clientes
+    - **Produção**: ligue esta opção para receber pagamentos reais. Com a opção desligada, o provedor mostra a faixa
+      **Modo de Teste** e usa o ambiente de testes da eupago
+    - **Publicado / Não publicado**: o botão no topo do formulário define se os clientes veem o provedor. Quando liga ou
+      desliga a opção **Produção**, o Odoo muda também esta opção
+    - :menuselection:`Ação --> Arquivar`: arquive um provedor que não quer utilizar
 
-    Também pode escolher a que **Empresa** e **Website** está associado
-
-    .. image:: eupago/v17_paymentProviders03.png
+    .. image:: eupago/v20_eupago_provider_state.png
         :align: center
 
-    Na aba **Configurações** pode definir qual o diário onde quer que os movimentos fiquem registados e algumas
-    modalidades de restrições como:
+    .. tip::
+        Para testar, mantenha a opção **Produção** desligada e o provedor **Não publicado**. Os utilizadores internos
+        continuam a ver o provedor na página de pagamento, mas os clientes não
 
-    - **Valor Máximo** da transação
-    - **Moeda** para que está disponível
+        Neste modo, utilize as credenciais do ambiente de testes (sandbox) da eupago
+
+    Na aba **Configuração** pode definir a **Empresa** e o **Diário de Pagamento** onde os movimentos ficam registados
+
+    Na aba **Restrições** pode limitar a utilização do provedor:
+
+    - **Valor Mínimo** e **Valor Máximo** da transação
+    - **Moedas** para que está disponível
     - **Países** onde vai estar disponível o método de pagamento
+
+.. important::
+    O cliente vê cada método de pagamento uma só vez. Se tiver mais do que um provedor para o mesmo método, por exemplo a
+    eupago e a ifthenpay, o Odoo usa o primeiro da lista
+
+    Para mudar a ordem, abra a vista de lista dos provedores de pagamento e arraste as linhas
 
 4.1. Configuração MB Way
 
 .. note::
-    Na aba **Credenciais** é onde vai poder introduzir a informação que consta do backoffice da eupago
+    Na aba **Configuração**, na secção **Credenciais**, introduza a informação que consta do backoffice da eupago
 
     - ID Cliente
     - Segredo Cliente
     - Chave API
 
-    .. image:: eupago/v17_paymentProviders04.png
+    .. image:: eupago/v20_eupago_mbway_credentials.png
         :align: center
 
-    O Callback URL é usado para a eupago comunicar ao Odoo o estado do pagamento, precisa de copiar este valor do seu
+    O **URL de callback** é usado para a eupago comunicar ao Odoo o estado do pagamento, precisa de copiar este valor do seu
     Odoo para o backoffice da eupago.
 
     Para isso na listagem de canais carregue na opção **Editar** do canal com a mesma **Chave API**, selecione a opção
@@ -126,31 +141,35 @@ Configuração
     Na aba **Mensagens** pode configurar diversos tipos de informação como:
 
     - **Mensagem de Ajuda**, que informa o utilizador na utilização da forma de pagamento
-    - **Mensagem Pendente**, é a mensagem que o utilizador vai ver quando é gerado o pagamento, note que esta mensagem tem um valor dinâmico que tem de ficar **{time_limit}**, no entanto pode alterar o resto da mensagem
+    - **Mensagem Pendente**, é a mensagem que o cliente vê enquanto o pagamento não é confirmado. Pode alterar o texto e usar dois valores dinâmicos: **{phone_number}**, o número para onde foi o pedido, e **{time_limit}**, a hora limite. Escreva-os exatamente assim
     - **Mensagem de Conclusão**, esta mensagem aparece quando o utilizador concluí o pagamento
     - **Mensagem de Cancelamento**, esta mensagem é exibida se o pagamento for cancelado
 
-    .. image:: eupago/v17_paymentProviders07.png
+    .. image:: eupago/v20_eupago_mbway_messages.png
         :align: center
 
+    .. tip::
+        Se o provedor já existia antes da atualização para o Odoo 20, a **Mensagem Pendente** mantém o texto anterior.
+        Pode alterá-la para mostrar também o número de telemóvel
+
     .. important::
-        O método de MB Way apenas pode ser usado no website para que o cliente possa inserir o nº de telefone associado
-        ao pagamento
+        O método de MB Way apenas pode ser usado no portal do cliente ou no website, para que o cliente possa inserir o
+        nº de telemóvel associado ao pagamento
 
 4.2. Configuração Multibanco
 
 .. note::
-    Na aba **Credenciais** é onde vai poder introduzir a informação que consta do backoffice da eupago
+    Na aba **Configuração**, na secção **Credenciais**, introduza a informação que consta do backoffice da eupago
 
     - ID Cliente
     - Segredo Cliente
     - Chave API
     - Validade (Dias), este campo permite escolher quantos dias a referência vai ficar ativa (se o valor for zero, fica ativa indefinidamente)
 
-    .. image:: eupago/v17_paymentProviders08.png
+    .. image:: eupago/v20_eupago_mb_credentials.png
         :align: center
 
-    O Callback URL é usado para a eupago comunicar ao Odoo o estado do pagamento, precisa de copiar este valor do seu
+    O **URL de callback** é usado para a eupago comunicar ao Odoo o estado do pagamento, precisa de copiar este valor do seu
     Odoo para o backoffice da eupago.
 
     Para isso na listagem de canais carregue na opção **Editar** do canal com a mesma **Chave API**, selecione a opção
@@ -174,26 +193,26 @@ Configuração
     - **Mensagem de Conclusão**, esta mensagem aparece quando o utilizador conclui o pagamento
     - **Mensagem de Cancelamento**, esta mensagem é exibida se o pagamento for cancelado
 
-    .. image:: eupago/v17_paymentProviders09.png
+    .. image:: eupago/v20_eupago_mb_messages.png
         :align: center
 
 .. important::
     Na app **Configurações** do Odoo, no separador **Faturação / Contabilidade** (dependendo respetivamente se tem
-    versão Community ou Enterprise do Odoo), tem uma nova opção com valor multi-empresa na secção **Pagamentos de Clientes**,
-    onde pode definir qual é o Provedor de Pagamento MB padrão.
+    versão Community ou Enterprise do Odoo), tem uma nova opção com valor multi-empresa na secção **Pagamentos de Cliente**,
+    onde pode definir qual é a **Instituição de Pagamento MB** predefinida.
 
     .. image:: ../../administration/install/initial_configuration/v17_appSettings.png
         :align: center
 
-    .. image:: eupago/v17_defaultMBprovider.png
+    .. image:: eupago/v20_eupago_default_provider.png
         :align: center
 
     Além de poder escolher o provedor padrão, também pode escolher qual o seu comportamento padrão:
 
-    - **All Customers**, ao criar uma fatura, o campo respetivo vai ser pré-preenchido e ao confirmar a fatura, vai ser gerada de imediato uma referência para pagamento
+    - **Todos os clientes**, ao criar uma fatura, o campo respetivo vai ser pré-preenchido e ao confirmar a fatura, vai ser gerada de imediato uma referência para pagamento
 
         - No caso de o cliente ser uma exceção, não vai pré-preencher o campo na fatura nem gerar a referência ao confirmar a mesma
-    - **No Customers**, ao criar uma fatura, o campo respetivo não é pre-preenchido e ao confirmar a fatura, não vai acontecer nada a não ser que o cliente seja uma exceção
+    - **Nenhum cliente**, ao criar uma fatura, o campo respetivo não é pre-preenchido e ao confirmar a fatura, não vai acontecer nada a não ser que o cliente seja uma exceção
 
         - No caso de o cliente ser uma exceção, vai usar o provedor padrão para pré-preencher o campo na fatura e gerar uma referência ao confirmar a mesma
 
@@ -203,38 +222,70 @@ Utilização
     Decida qual é o comportamento mais benéfico para si em termos de casos gerais e exceções
 
 .. tip::
-    Pode tratar as exceções mencionadas no final das configurações na aba **Faturação / Contabilidade** do **Contacto**
+    Para tratar as exceções mencionadas no final das configurações, abra o **Contacto** e ative a opção **Exceção
+    Multibanco nas faturas**, na aba **Vendas e Compras**
 
-    .. image:: eupago/v17_paymentProviders10.png
+    .. image:: eupago/v20_contact_multibanco_exception.png
         :align: center
 
 Sempre que faça uma fatura a regra que se aplica vai preencher ou não o campo respetivo, no entanto pode documento a
 documento mudar o valor lá inserido
 
-.. image:: eupago/v17_paymentProviders11.png
+.. image:: eupago/v20_eupago_invoice_provider.png
     :align: center
 
-Independentemente do método escolhido, pode sempre emitir uma referência de pagamento manual no menu **Ação** do
-documento.
+Se a fatura já está confirmada e ainda não tem uma referência, escolha o provedor na fatura e clique no botão **Gerar
+Ref. MB**. A fatura tem de estar em euros e por pagar
 
-Se optar pela opção de **Gerar Link para Pagamento** vai poder enviar o link, para o cliente escolher a modalidade que
-prefere
-
-Se optar pela opção de **Gear Referências Multibanco** vai poder escolher quantos dias essa referência vai ficar ativa.
-No entanto deve ter em conta que vai ser utilizado o provedor escolhido na fatura.
-
-.. image:: eupago/v17_paymentProviders12.png
+.. image:: eupago/v20_invoice_generate_reference.png
     :align: center
+
+.. note::
+    O botão segue a regra definida nas configurações. Com a opção **Nenhum cliente**, só gera a referência se o cliente
+    for uma exceção
+
+Para o cliente escolher a modalidade que prefere, selecione :menuselection:`Ação --> Gerar Link para Pagamento` e
+envie-lhe o link
 
 Depois de emitida uma referência para pagamento, pode consultar o estado de cada transação na aba **Transações**
 
-.. image:: eupago/v17_paymentProviders13.png
+.. image:: eupago/v20_eupago_invoice_transactions.png
     :align: center
 
 Se carregar numa das transações, vai poder ver um resumo da mesma nomeadamente a referência
 
-.. image:: eupago/v17_paymentProviders14.png
+.. image:: eupago/v20_eupago_transaction.png
     :align: center
+
+O que o cliente vê
+------------------
+
+No portal ou no website, o cliente escolhe o método e clica em **Pagar**
+
+Com **Multibanco**, o cliente vê logo a entidade, a referência e o montante
+
+.. image:: eupago/v20_multibanco_portal.png
+    :align: center
+
+Com **MB Way**, o cliente indica o nº de telemóvel e recebe o pedido na aplicação MB WAY. A página de espera mostra:
+
+- um círculo com o tempo que falta para aceitar o pedido, até 4 minutos
+- a **Mensagem Pendente** que definiu no provedor
+
+.. image:: eupago/v20_mbway_waiting_page.png
+    :align: center
+
+Quando o pagamento é confirmado, a página avança sozinha
+
+.. note::
+    Se o cliente não aceitar o pedido a tempo, o Odoo cancela-o, e o cliente pode pagar de novo pouco depois
+
+.. warning::
+    Se o cliente aceitar o primeiro pedido no último momento e pagar também o segundo, ficam registados os dois
+    pagamentos. Nesse caso, devolva um deles
+
+Confirmação do pagamento
+------------------------
 
 Depois de o cliente efetuar o pagamento e este for validado pelo **eupago** e comunicado por Callback de novo ao Odoo,
 vai acontecer uma das seguintes situações:
@@ -256,18 +307,11 @@ Esta alteração acontece pela forma como ambas as apps lidam com a reconciliaç
     anteriores, pode fazer sincronização manual no Provedor de Pagamento
 
     Para o fazer aceda à app **Faturação / Contabilidade** (dependendo respetivamente se tem versão Community ou
-    Enterprise do Odoo), vá ao menu de **Configuração** e no separador Pagamentos Online selecione a opção
-    **Provedores de Pagamento**.
-
-    .. image:: ../invoicing/fiscal_documents/v17_appInvoicingAccounting.png
-        :align: center
-
-    .. image:: eupago/v17_paymentProviders01.png
-        :align: center
+    Enterprise do Odoo), abra o menu :menuselection:`Configuração --> Pagamentos Online` e escolha o provedor
 
     No separador **Sincronização** vai ter um botão para o efeito, no final da sincronização a data vai ser guardada
 
-    .. image:: eupago/v17_sincPayments.png
+    .. image:: eupago/v20_eupago_sync.png
         :align: center
 
     .. important::
