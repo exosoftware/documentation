@@ -20,9 +20,8 @@ Multibanco, sem ter de a gerar documento a documento
     Funciona com qualquer um dos provedores suportados, :doc:`eupago <eupago>` ou
     :doc:`ifthenpay <ifthenpay>`
 
-Por norma, a referência Multibanco de um orçamento só passa a existir depois de alguém a pedir,
-seja pelo menu **Ação** do documento, seja porque o cliente escolheu Multibanco ao pagar no
-website. Até lá, o orçamento que envia ao cliente sai sem qualquer informação de pagamento, e o
+Por norma, a referência Multibanco de um orçamento só passa a existir quando o cliente escolhe
+Multibanco ao pagar no portal ou no website. Até lá, o orçamento que envia ao cliente sai sem qualquer informação de pagamento, e o
 cliente tem de pedir os dados por outra via
 
 Com esta opção ativa, o Odoo trata disso sozinho, no momento em que o orçamento é impresso ou
@@ -37,7 +36,7 @@ Configuração
     Se ainda não o fez, siga primeiro os passos de configuração do provedor que utiliza,
     :doc:`eupago <eupago>` ou :doc:`ifthenpay <ifthenpay>`
 
-    O provedor tem de ficar no estado **Ativado** ou **Modo de Teste**
+    O provedor não pode estar arquivado. Para receber pagamentos reais, ligue a opção **Produção**
 
 2. Aceda à app **Definições**, ao separador **Faturação / Contabilidade** (dependendo
    respetivamente se tem versão Community ou Enterprise do Odoo) e localize a secção
@@ -56,7 +55,7 @@ Configuração
 
 .. warning::
     A opção depende da **Instituição de Pagamento MB** definida logo ao lado. Se a ativar sem ter
-    uma instituição escolhida, ou se a instituição escolhida estiver **Desativada**, a impressão
+    uma instituição escolhida, ou se a instituição escolhida estiver arquivada, a impressão
     do orçamento é interrompida com uma mensagem a dizer que não é possível gerar referências
     Multibanco
 

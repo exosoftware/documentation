@@ -22,14 +22,14 @@ Funcionalidades desativadas
 As funcionalidades das apps Exo que são desativadas numa neutralização são:
 
 - mudança de backend PT+ para Testes (comunicação com a AT é feita para servidores de testes)
-- desativação (limpeza) das credenciais Eupago e Ifthenpay
+- limpeza das credenciais Eupago e Ifthenpay, e arquivo dos respetivos provedores de pagamento
 
 Estas alterações complementam as desativações que acontecem em qualquer BD Odoo:
 
 - todas as ações planeadas (ex. faturação automática de subscrições, email em massa, etc.)
 - envio de email
 - sincronização bancária
-- provedores de pagamentos
+- provedores de pagamentos (passam a **Modo de Teste**)
 - métodos de entrega
 - tokens de :abbr:`IAP (In-App Purchase)`
 - visibilidade do website (impede os motores de busca de indexarem o site)
